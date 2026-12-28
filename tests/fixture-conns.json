@@ -1,0 +1,59 @@
+{
+  "connections": [
+    {
+      "id": "c1",
+      "upload": 10240,
+      "download": 204800,
+      "chains": ["direct"],
+      "rule": "rule_set=geosite-local => route(direct)",
+      "metadata": {
+        "host": "cdn.example.local",
+        "destinationIP": "192.0.2.10"
+      }
+    },
+    {
+      "id": "c2",
+      "upload": 4096,
+      "download": 102400,
+      "chains": ["exit-eu", "group-default"],
+      "rule": "rule_set=geosite-remote => route(group-default)",
+      "metadata": {
+        "host": "split.example.com",
+        "destinationIP": "198.18.0.10"
+      }
+    },
+    {
+      "id": "c3",
+      "upload": 2048,
+      "download": 51200,
+      "chains": ["exit-us", "group-dualstack"],
+      "rule": "ip_cidr=::/0 => route(group-dualstack)",
+      "metadata": {
+        "host": "split.example.com",
+        "destinationIP": "2001:db8::1"
+      }
+    },
+    {
+      "id": "c4",
+      "upload": 512,
+      "download": 4096,
+      "chains": ["exit-eu", "group-default"],
+      "rule": "final",
+      "metadata": {
+        "host": "",
+        "destinationIP": "203.0.113.42"
+      }
+    },
+    {
+      "id": "c5",
+      "upload": 1024,
+      "download": 8192,
+      "chains": ["exit-eu", "group-default"],
+      "rule": "rule_set=geosite-remote => route(group-default)",
+      "metadata": {
+        "host": "dns.google",
+        "destinationIP": "198.18.0.20"
+      }
+    }
+  ]
+}
